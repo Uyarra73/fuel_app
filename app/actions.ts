@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { query, withTransaction } from "@/lib/db";
+import { calculateFuelAfterEvent } from "@/lib/fuel-events";
 
 function revalidateAppViews() {
   revalidatePath("/");
@@ -318,12 +319,12 @@ export async function createFuelEvent(formData: FormData) {
 
     const currentFuel = Number(vehicle.estimated_fuel_remaining_l ?? 0);
     const tankCapacity = Number(vehicle.tank_capacity_l);
-    const fuelAfter =
-      eventType === "FULL_REFILL"
-        ? tankCapacity
-        : eventType === "MANUAL_ADD"
-          ? Math.min(currentFuel + Number(litersAdded ?? 0), tankCapacity)
-          : null;
+    const fuelAfter = calculateFuelAfterEvent({
+      eventType: eventType as Parameters<typeof calculateFuelAfterEvent>[0]["eventType"],
+      currentFuel,
+      tankCapacity,
+      litersAdded
+    });
 
     const insertedEvent = await client.query<{ id: string }>(
       `

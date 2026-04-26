@@ -1,4 +1,5 @@
 import { query } from "@/lib/db";
+import { isVehicleActive, resolveSelectedVehicleId } from "@/lib/vehicle-selection";
 
 type UserRow = {
   id: string;
@@ -136,7 +137,7 @@ export async function getDashboardSnapshot(filters?: {
     : { rows: [] as VehicleRow[] };
 
   const selectedUser = usersResult.rows.find((user) => user.id === selectedUserId) ?? null;
-  const selectedVehicleId = filters?.vehicleId ?? selectedUser?.active_vehicle_id ?? null;
+  const selectedVehicleId = resolveSelectedVehicleId(filters?.vehicleId, selectedUser?.active_vehicle_id);
 
   const eventsResult = selectedVehicleId
     ? await query<EventRow>(
@@ -205,7 +206,7 @@ export async function getDashboardSnapshot(filters?: {
       name: vehicle.nickname ?? `${vehicle.brand} ${vehicle.model}`,
       meta: `${vehicle.brand} ${vehicle.model}${vehicle.model_year ? ` · ${vehicle.model_year}` : ""}`,
       remaining: liters(vehicle.estimated_fuel_remaining_l),
-      isActive: vehicle.id === selectedUser?.active_vehicle_id,
+      isActive: isVehicleActive(vehicle.id, selectedUser?.active_vehicle_id),
       baseConsumption: vehicle.avg_consumption_l_100km
         ? `${Number(vehicle.avg_consumption_l_100km).toFixed(1)} L/100`
         : "4.2 L/100"
