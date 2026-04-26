@@ -1,0 +1,813 @@
+@font-face {
+  font-family: "Carnivalee Freakshow";
+  src: local("Carnivalee Freakshow");
+}
+
+:root {
+  --bg: #080706;
+  --panel: #12100e;
+  --panel-soft: #191613;
+  --panel-strong: #0d0b0a;
+  --line: #312922;
+  --line-soft: #46382e;
+  --text: #f2ead8;
+  --muted: #bba98b;
+  --accent: #d6b36f;
+  --accent-soft: #8d7045;
+  --danger: #c64f3e;
+  --shadow: 0 16px 42px rgba(0, 0, 0, 0.34);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #050505;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(214, 179, 111, 0.08), transparent 22%),
+    linear-gradient(180deg, #0d0a08 0%, #050505 100%);
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent),
+    var(--panel-soft);
+  color: var(--text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+input::placeholder {
+  color: #8f7f67;
+}
+
+button {
+  cursor: pointer;
+}
+
+.simpleShell {
+  width: min(460px, calc(100% - 24px));
+  margin: 0 auto;
+  padding: 18px 0 34px;
+}
+
+.appHeader {
+  padding: 10px 0 22px;
+}
+
+.brandBlock {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brandMark {
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, #e6cf9c, #8d6e43 58%, #4e3c24);
+  display: grid;
+  place-items: center;
+  color: #110e0b;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 12px 28px rgba(0, 0, 0, 0.34);
+}
+
+.brandGlyph {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.brandTitle {
+  display: block;
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: 0.03em;
+}
+
+.brandGlyph,
+.brandTitle,
+.homeTitle,
+.screenTitle {
+  font-family: "Carnivalee Freakshow", Georgia, "Times New Roman", serif;
+}
+
+.brandSubtitle {
+  color: var(--muted);
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.homeHero {
+  padding: 12px 0 18px;
+}
+
+.homeTitle,
+.screenTitle {
+  margin: 0;
+  font-size: clamp(2.5rem, 9vw, 4rem);
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+}
+
+.homeLead {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.homePanel {
+  margin-bottom: 14px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at top left, rgba(214, 179, 111, 0.06), transparent 28%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent),
+    var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.heroBadge {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #1f1b18;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.homePanelTitle {
+  display: block;
+  margin-top: 12px;
+  font-size: 1.15rem;
+}
+
+.mainMenu {
+  display: grid;
+  gap: 12px;
+}
+
+.menuCard {
+  min-height: 78px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent),
+    var(--panel);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow);
+}
+
+.menuIcon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  border: 1px solid var(--line-soft);
+  background:
+    linear-gradient(180deg, rgba(214, 179, 111, 0.12), transparent),
+    #181410;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardIcon {
+  width: 22px;
+  height: 22px;
+}
+
+.singleScreen {
+  display: grid;
+  gap: 16px;
+}
+
+.sectionBlock {
+  display: grid;
+  gap: 12px;
+}
+
+.sectionBlockMuted {
+  padding-top: 4px;
+}
+
+.sectionLabel {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.flowTabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.flowTab {
+  min-height: 40px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #14110f;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.flowTabActive {
+  background:
+    linear-gradient(180deg, rgba(214, 179, 111, 0.18), rgba(214, 179, 111, 0.02)),
+    #201912;
+  color: var(--text);
+  border-color: var(--accent-soft);
+}
+
+.screenTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.menuBack {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+}
+
+.simpleForm {
+  display: grid;
+  gap: 12px;
+}
+
+.secondaryForm {
+  margin-top: -4px;
+}
+
+.primaryButton,
+.secondaryButton {
+  min-height: 54px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+}
+
+.primaryButton,
+.secondaryButton,
+.cancelButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.primaryButton {
+  background:
+    linear-gradient(180deg, #ead7ac, #b58c4f 58%, #7a5b2f);
+  color: #18120d;
+  border-color: #8f6c3a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 8px 18px rgba(0, 0, 0, 0.28);
+}
+
+.secondaryButton {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent),
+    var(--panel);
+  color: var(--text);
+}
+
+.secondaryButtonAccent {
+  background:
+    linear-gradient(180deg, #ecd7a7, #b68947 58%, #76562a);
+  color: #19120c;
+  border-color: #956f37;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 8px 18px rgba(0, 0, 0, 0.28);
+}
+
+.dangerButton {
+  background:
+    linear-gradient(180deg, #d97c67, #9f392e 58%, #6e201b);
+  color: #fff7f5;
+  border-color: #8d3228;
+}
+
+.cancelButton {
+  text-align: center;
+}
+
+.secondaryButtonMuted {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent),
+    #1c1814;
+  color: #e9dcc5;
+  border-color: #5a4a39;
+}
+
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.simpleList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.simpleList li,
+.remainingCard,
+.miniStat,
+.contextBar,
+.gaugePanel,
+.readoutBlock,
+.warningCard {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent),
+    var(--panel);
+  display: grid;
+  gap: 4px;
+  box-shadow: var(--shadow);
+}
+
+.simpleList span,
+.remainingCard span,
+.remainingCard small,
+.miniStat span,
+.contextBar span,
+.readoutBlock span,
+.emptyState,
+.cornerMetric span,
+.statusInline,
+.readoutHero span,
+.readoutHero small {
+  color: var(--muted);
+}
+
+.appFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.listLink {
+  display: grid;
+  gap: 4px;
+}
+
+.listLinkEdit {
+  position: relative;
+}
+
+.listLinkHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.listLinkTitle,
+.listLinkActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.listLinkTitle {
+  flex-wrap: wrap;
+}
+
+.listLinkActions {
+  flex: 0 0 auto;
+}
+
+.activePill {
+  padding: 5px 10px;
+  border: 1px solid rgba(214, 179, 111, 0.38);
+  border-radius: 999px;
+  background: rgba(214, 179, 111, 0.12);
+  color: var(--accent);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.selectBikeButton {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.editBadge {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  border: 1px solid var(--line-soft);
+  background:
+    linear-gradient(180deg, rgba(214, 179, 111, 0.1), transparent),
+    #17130f;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.remainingMain {
+  min-height: 220px;
+  place-content: center;
+  text-align: center;
+  background:
+    radial-gradient(circle at top, rgba(214, 179, 111, 0.08), transparent 30%),
+    var(--panel);
+}
+
+.remainingMain strong {
+  font-size: clamp(2.2rem, 10vw, 4rem);
+  line-height: 1;
+}
+
+.remainingCard strong,
+.miniStat strong {
+  font-size: 1.35rem;
+}
+
+.warningCard {
+  border-color: rgba(198, 79, 62, 0.45);
+  background:
+    linear-gradient(180deg, rgba(198, 79, 62, 0.12), transparent),
+    var(--panel);
+}
+
+.warningCard strong {
+  color: #f0b7a9;
+}
+
+.remainingRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tripStage {
+  position: relative;
+}
+
+.tripStageActive {
+  min-height: 72vh;
+  display: grid;
+  place-items: center;
+}
+
+.gaugePanel {
+  gap: 18px;
+  background:
+    radial-gradient(circle at top, rgba(214, 179, 111, 0.08), transparent 22%),
+    var(--panel-strong);
+}
+
+.analogGaugeWrap {
+  display: grid;
+  place-items: center;
+  padding: 4px 0 2px;
+}
+
+.analogGauge {
+  position: relative;
+  width: 244px;
+  height: 244px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.gaugeBezelOuter {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #45392c, #0a0807 48%, #3c3025);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.08),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.7);
+}
+
+.gaugeBezelInner {
+  position: absolute;
+  inset: 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #181410, #2a231c 10%, #060505 70%);
+}
+
+.gaugeFace {
+  position: absolute;
+  inset: 18px;
+  border-radius: 999px;
+  background: #020202;
+  box-shadow: inset 0 8px 16px rgba(255, 255, 255, 0.03);
+}
+
+.gaugeTicks {
+  position: absolute;
+  inset: 0;
+}
+
+.tick {
+  position: absolute;
+  left: 50%;
+  top: 34px;
+  width: 5px;
+  height: 20px;
+  background: #f5efe2;
+  border-radius: 2px;
+  transform-origin: bottom center;
+}
+
+.tickLeftFar {
+  transform: translateX(-50%) rotate(-56deg) translateY(22px);
+}
+
+.tickLeftMid {
+  height: 16px;
+  transform: translateX(-50%) rotate(-28deg) translateY(17px);
+}
+
+.tickHalf {
+  width: 9px;
+  height: 28px;
+  transform: translateX(-50%) rotate(0deg) translateY(8px);
+}
+
+.tickRightMid {
+  height: 16px;
+  transform: translateX(-50%) rotate(28deg) translateY(17px);
+}
+
+.tickRightFar {
+  transform: translateX(-50%) rotate(56deg) translateY(22px);
+}
+
+.gaugeHalf {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #f5efe2;
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.gaugeHalfSlash {
+  transform: translateY(-1px);
+}
+
+.gaugeNeedle {
+  position: absolute;
+  left: 50%;
+  bottom: 55px;
+  width: 5px;
+  height: 96px;
+  background: linear-gradient(180deg, #ff3838, #c60d0d);
+  transform-origin: bottom center;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.22);
+  border-radius: 999px;
+}
+
+.gaugeCenter {
+  position: absolute;
+  left: 50%;
+  bottom: 39px;
+  width: 42px;
+  height: 42px;
+  background: radial-gradient(circle at 35% 35%, #36302a, #13100e 65%, #000000);
+  border: 2px solid #2b241e;
+  border-radius: 999px;
+  transform: translateX(-50%);
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.04);
+}
+
+.gaugeMin,
+.gaugeMax {
+  position: absolute;
+  top: 112px;
+  color: #f5efe2;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.gaugeMin {
+  left: 50px;
+}
+
+.gaugeMax {
+  right: 50px;
+}
+
+.gaugeFuelLabel {
+  position: absolute;
+  left: 50px;
+  bottom: 74px;
+  color: #f5efe2;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.gaugePump {
+  position: absolute;
+  right: 50px;
+  bottom: 72px;
+  color: #f5efe2;
+  font-size: 1rem;
+}
+
+.digitalReadout {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.readoutHero {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, rgba(214, 179, 111, 0.04), transparent),
+    var(--panel);
+  display: grid;
+  gap: 6px;
+  text-align: center;
+}
+
+.readoutHero strong {
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.readoutBlock strong {
+  font-size: 1.6rem;
+}
+
+.liveCorners {
+  display: none;
+}
+
+.liveCornersVisible {
+  display: block;
+}
+
+.cornerMetric {
+  position: absolute;
+  width: 132px;
+  padding: 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 18px;
+  background: rgba(15, 13, 11, 0.96);
+  display: grid;
+  gap: 4px;
+  z-index: 2;
+  box-shadow: var(--shadow);
+}
+
+.cornerMetric strong {
+  font-size: 1.08rem;
+  line-height: 1.1;
+}
+
+.cornerTopLeft {
+  top: 8px;
+  left: 0;
+}
+
+.cornerTopRight {
+  top: 8px;
+  right: 0;
+}
+
+.cornerBottomLeft {
+  bottom: 88px;
+  left: 0;
+}
+
+.cornerBottomRight {
+  bottom: 88px;
+  right: 0;
+}
+
+.statusInline {
+  margin-top: 10px;
+  text-align: center;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 520px) {
+  .flowTabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tripStageActive {
+    min-height: 66vh;
+  }
+
+  .cornerMetric {
+    width: 112px;
+    padding: 10px;
+  }
+
+  .cornerMetric strong {
+    font-size: 1rem;
+  }
+
+  .cornerTopLeft,
+  .cornerTopRight {
+    top: 0;
+  }
+
+  .cornerBottomLeft,
+  .cornerBottomRight {
+    bottom: 74px;
+  }
+
+  .remainingRow {
+    grid-template-columns: 1fr;
+  }
+
+  .listLinkHead {
+    align-items: flex-start;
+  }
+
+  .listLinkActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

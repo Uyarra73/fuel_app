@@ -1,0 +1,3 @@
+-- Empty seed on purpose.
+-- The app now starts without demo data so the user can follow the real flow:
+-- Usuario -> Moto -> Repostaje -> Precio -> Viaje
